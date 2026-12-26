@@ -1,0 +1,7 @@
+{
+  "modal_app": "armtype",
+  "modal_volume": "armtype-storage",
+  "gpu": "L40S",
+  "gpu_idle_seconds": 240,
+  "dictation_model": "deepdml/faster-whisper-large-v3-turbo-ct2"
+}

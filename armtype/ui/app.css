@@ -1,0 +1,122 @@
+/* Match the approved light-blue design and keep Armenian text legible. */
+:root {
+  color-scheme: light;
+  --ink: #14233f;
+  --muted: #536581;
+  --blue: #174ad4;
+  --line: #d5e0f1;
+  --paper: #fff;
+  --surface: #f4f7fe;
+  font-family: "Noto Sans Armenian", "Segoe UI", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--surface);
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; line-height: 1.5; }
+a { color: inherit; text-decoration: none; }
+button, input, textarea { font: inherit; }
+button, .hero-action { cursor: pointer; }
+button:disabled { cursor: default; opacity: .5; }
+:focus-visible { outline: 3px solid #7099fa; outline-offset: 3px; }
+h1, h2, p { margin: 0; }
+.primary, .outline, .subtle { border: 1px solid transparent; border-radius: 8px; padding: .62rem .9rem; font-weight: 600; }
+.primary { background: var(--blue); color: white; }
+.primary:hover:enabled, a.primary:hover { background: #1239a8; }
+.outline { background: var(--paper); color: #204ba7; border-color: #b9cae8; }
+.outline:hover:enabled, .subtle:hover:enabled { background: #e9f0ff; }
+.subtle { background: transparent; color: #34537d; }
+.muted { color: var(--muted); }
+
+/* Keep the public header and app navigation visually consistent. */
+.bar { min-height: 72px; padding: .75rem max(1.25rem, calc((100vw - 1280px) / 2)); display: flex; align-items: center; gap: 2rem; border-bottom: 1px solid var(--line); background: #f8faff; }
+.brand { font-size: 1.7rem; font-weight: 800; white-space: nowrap; letter-spacing: -.06em; }
+.brand span { color: var(--blue); }
+.bar nav, .bar-actions { display: flex; align-items: center; gap: .5rem; }
+.bar nav a { padding: .6rem .8rem; color: var(--muted); border-radius: 7px; font-weight: 600; }
+.bar nav a[aria-current] { color: #1746ba; background: #e7efff; }
+.bar-actions { margin-left: auto; }
+
+/* Let the sample illustrate the product while the main action stays prominent. */
+.landing { min-height: min(640px, calc(100svh - 72px)); max-width: 1440px; margin: auto; padding: 5rem 5.5%; display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: 3rem; background: radial-gradient(ellipse at 94% 95%, #dce9ff 0%, transparent 61%); }
+.landing h1 { font-size: clamp(2.6rem, 5vw, 5.6rem); line-height: 1.16; letter-spacing: -.045em; }
+.landing p { color: var(--muted); font-size: clamp(1rem, 1.6vw, 1.3rem); margin: 1.15rem 0 1.8rem; }
+.hero-action { display: inline-flex; align-items: center; gap: 1rem; padding: .85rem 1.25rem; }
+.demo { display: grid; grid-template-columns: 1fr auto 1.2fr; align-items: center; gap: .65rem; }
+.demo-card { min-width: 0; min-height: 115px; display: grid; align-content: center; gap: .35rem; padding: .9rem 1rem; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); box-shadow: 0 8px 24px #274b8610; }
+.demo-card span { font-size: .82rem; color: var(--muted); }
+.demo-card strong { font-size: clamp(1rem, 2vw, 1.7rem); }
+.result-example { background: #e6efff; border-color: #cdddfa; }
+.arrow { color: var(--blue); font-size: clamp(1.15rem, 2vw, 2rem); }
+
+/* Size both writing surfaces for normal use on desktop and mobile. */
+.workspace { max-width: 1320px; padding: 2rem 1.25rem; margin: auto; }
+.workspace h1 { font-size: clamp(1.65rem, 3vw, 2.5rem); letter-spacing: -.025em; margin-bottom: 1.25rem; }
+.columns { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; gap: 1.15rem; }
+.panel { display: flex; flex-direction: column; min-width: 0; padding: .9rem; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
+.panel-head, .tools, .corrections-head, .dialog-head, .card-head { display: flex; align-items: center; justify-content: space-between; gap: .55rem; }
+.panel-head { min-height: 52px; padding: 0 .25rem .55rem; }
+.panel-head h2 { font-size: 1.03rem; }
+.tools { margin-top: .75rem; flex-wrap: wrap; justify-content: flex-start; }
+.output-tools label { color: var(--muted); font-size: .87rem; }
+textarea, #result { flex: 1; width: 100%; min-height: clamp(225px, 43vh, 465px); padding: 1rem; color: var(--ink); background: #fbfcff; border: 1px solid var(--line); border-radius: 9px; font-size: 1.17rem; line-height: 1.75; overflow-wrap: anywhere; }
+textarea { resize: vertical; }
+#result { white-space: pre-wrap; }
+#result:empty::before { content: attr(data-placeholder); color: #61728c; pointer-events: none; }
+
+/* Cover the existing editor so approximate lines do not move the panels. */
+.result-surface { display: flex; flex: 1; min-width: 0; position: relative; }
+.result-skeleton { position: absolute; inset: 0; display: grid; align-content: start; gap: .72rem; padding: 3.2rem 1rem 1rem; overflow: hidden; background: #fbfcff; border: 1px solid var(--line); border-radius: 9px; }
+.result-status { position: absolute; inset: 1rem 1rem auto; color: #52627c; pointer-events: none; }
+.result-skeleton span { height: .82rem; border-radius: 6px; background: #dce6f7; animation: result-pulse 1.5s ease-in-out infinite; }
+
+/* Keep the bars static when the user asks the browser to reduce motion. */
+@keyframes result-pulse { 50% { opacity: .48; } }
+@media (prefers-reduced-motion: reduce) { .result-skeleton span { animation: none; } }
+.word { border-radius: 3px; }
+.word:hover { background: #edf3ff; }
+.word.flagged { text-decoration: underline dashed #a87013 2px; text-underline-offset: .23em; cursor: pointer; }
+.word.remembered { background: #e9f2ff; }
+.word.autocorrected { background: #eaf6f0; }
+.notice { font-size: .91rem; color: #355a9b; margin-top: .5rem; }
+.notice:empty { display: none; }
+.notice button { margin-left: .5rem; }
+
+/* Keep the correction card independent of the text layout. */
+.word-card { z-index: 5; position: fixed; width: min(355px, calc(100vw - 1.5rem)); padding: .85rem; border: 1px solid #bccde7; border-radius: 11px; background: var(--paper); box-shadow: 0 12px 28px #18335b25; }
+.card-head, .dialog-head { margin-bottom: .25rem; }
+.card-head button, .dialog-head button { font-size: 1.35rem; line-height: 1; padding: .4rem; }
+.card-actions { margin-top: .65rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+.card-actions.secondary button { padding: .36rem .28rem; font-size: .83rem; }
+.sentence { margin-top: .4rem; font-size: .9rem; color: var(--muted); }
+.sentence mark { color: #123d9d; background: #e7efff; border-radius: 3px; }
+input:not([type="checkbox"]) { width: 100%; padding: .6rem .72rem; border: 1px solid #b9cae8; border-radius: 7px; color: inherit; background: #fbfcff; }
+#replacement { margin-top: .35rem; }
+
+/* Use native modal dialogs for keyboard and focus support. */
+dialog { width: min(485px, calc(100vw - 2rem)); padding: 1.3rem; color: var(--ink); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 24px 80px #14244344; }
+dialog::backdrop { background: #12274666; }
+dialog h2 { font-size: 1.35rem; }
+dialog form label { display: grid; margin-top: .65rem; gap: .25rem; }
+dialog dl { margin: .8rem 0; }
+dialog dt { font-weight: 700; }
+dialog dd { margin: 0 0 .55rem; color: var(--muted); }
+#apply-guest { margin-top: .6rem; }
+
+/* Render the same private list as cards on narrow displays. */
+.corrections-head { margin-bottom: 1rem; }
+.corrections-head h1 { margin: 0; }
+.corrections-head input { max-width: 285px; }
+.empty { padding: 1.1rem; border-radius: 9px; border: 1px solid var(--line); background: var(--paper); }
+.choice-row { display: grid; grid-template-columns: minmax(100px, 1fr) 2fr auto; gap: .7rem; align-items: center; margin-bottom: .65rem; padding: .9rem; border: 1px solid var(--line); border-radius: 9px; background: var(--paper); }
+.choice-row p { overflow-wrap: anywhere; }
+.choice-actions { display: flex; flex-wrap: wrap; gap: .35rem; }
+@media (max-width: 780px) {
+  .bar { gap: .5rem 1rem; flex-wrap: wrap; }
+  .bar nav { order: 1; width: 100%; }
+  .bar-actions { gap: .2rem; }
+  .landing { grid-template-columns: 1fr; gap: 2rem; padding: 3rem 1.25rem; min-height: auto; }
+  .columns { grid-template-columns: 1fr; }
+  .panel-head { flex-wrap: wrap; }
+  .choice-row { grid-template-columns: 1fr; }
+}

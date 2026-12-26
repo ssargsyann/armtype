@@ -1,0 +1,8 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {"label": "ArmType Modal connection", "type": "shell", "command": "./scripts/modal.ps1", "args": ["Check"], "problemMatcher": []},
+    {"label": "ArmType Modal CPU check", "type": "shell", "command": "./scripts/modal.ps1", "args": ["Smoke"], "problemMatcher": []},
+    {"label": "ArmType Modal GPU check", "type": "shell", "command": "./scripts/modal.ps1", "args": ["GpuCheck"], "problemMatcher": []}
+  ]
+}

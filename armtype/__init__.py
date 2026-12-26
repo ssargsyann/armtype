@@ -1,0 +1,1 @@
+"""Armenian writing assistant."""

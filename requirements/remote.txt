@@ -1,0 +1,5 @@
+# Installed by the Modal image builder, on remote infrastructure.
+# Direct dependency versions installed in the successful Modal runtime check.
+torch==2.15.0
+transformers==5.23.0
+sentencepiece==0.2.3

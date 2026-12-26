@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="hy">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ArmType · Տվյալների բազա</title>
+  <link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+  <main class="workspace">
+    <p><a href="/editor">← Խմբագրիչ</a></p>
+    <h1>Տվյալների բազա</h1>
+    <p>Մուտք՝ <strong>$username</strong> · Միայն դիտում</p>
+    <!-- Show totals without exposing the stored authentication fields. -->
+    <section class="panel" aria-labelledby="summary-heading">
+      <h2 id="summary-heading">Ամփոփում</h2>
+      <ul>
+        <li>Հաշիվներ (<code>users</code>) · $users</li>
+        <li>Գործող մուտքեր (<code>sessions</code>) · $sessions</li>
+        <li>Ուղղումների գրառումներ (<code>choices</code>) · $choices</li>
+      </ul>
+    </section>
+    <!-- Let the owner select an account to view its saved corrections. -->
+    <section class="panel" aria-labelledby="accounts-heading">
+      <h2 id="accounts-heading">Հաշիվներ</h2>
+      <p><a href="/admin/database">Առաջին էջ</a></p>
+      <table>
+        <thead><tr><th scope="col">ID</th><th scope="col">Օգտանուն</th><th scope="col">Ուղղումներ</th></tr></thead>
+        <tbody>$account_rows</tbody>
+      </table>
+      $next_accounts
+    </section>
+    <!-- Display correction history with no editing controls. -->
+    <section class="panel" aria-labelledby="choices-heading">
+      <h2 id="choices-heading">Ուղղումներ · $selected</h2>
+      <table>
+        <thead><tr><th scope="col">Մուտք</th><th scope="col">Նախկին</th><th scope="col">Պահված</th><th scope="col">Համատեքստ</th><th scope="col">Տեսակ</th><th scope="col">Կիրառում</th></tr></thead>
+        <tbody>$choice_rows</tbody>
+      </table>
+      $next_choices
+    </section>
+  </main>
+</body>
+</html>

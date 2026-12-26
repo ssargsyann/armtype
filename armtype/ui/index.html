@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="hy">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8ff">
+  <title>ArmType</title>
+  <link rel="stylesheet" href="/assets/app.css?v=4">
+  <script defer src="/assets/app.js?v=5"></script>
+</head>
+<body>
+  <!-- Share navigation between the guest editor and private corrections. -->
+  <header class="bar">
+    <a class="brand" href="/" data-route="/">ArmType<span>.</span></a>
+    <nav id="nav" aria-label="Հիմնական նավարկում">
+      <a href="/editor" data-route="/editor">Խմբագրիչ</a>
+      <a href="/my-corrections" data-route="/my-corrections">Իմ ուղղումները</a>
+    </nav>
+    <div class="bar-actions">
+      <button id="help" class="subtle" type="button">Օգնություն</button>
+      <button id="account" class="outline" type="button">Մուտք գործել</button>
+    </div>
+  </header>
+
+  <!-- Give first-time visitors an example before opening the real editor. -->
+  <main id="landing" class="landing" hidden>
+    <div class="hero-copy">
+      <h1>Գրիր հայերեն</h1>
+      <p>Գրիր լատինատառ, ստացիր խմբագրվող հայատառ տեքստ։</p>
+      <a class="primary hero-action" href="/editor" data-route="/editor">Բացել խմբագրիչը <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="demo" aria-label="Տառադարձման օրինակ">
+      <div class="demo-card"><span>Լատինատառ</span><strong lang="hy-Latn">lav or e</strong></div>
+      <span class="arrow" aria-hidden="true">→</span>
+      <div class="demo-card result-example"><span>Հայատառ</span><strong>Լավ օր է։</strong></div>
+    </div>
+  </main>
+
+  <!-- Keep guest conversion and final text editing in one workspace. -->
+  <main id="editor" class="workspace" hidden>
+    <h1>Խմբագրիչ</h1>
+    <div class="columns">
+      <section class="panel">
+        <div class="panel-head"><h2><label for="source">Լատինատառ մուտք</label></h2>
+          <button id="sample" class="subtle" type="button">Փորձել օրինակով</button></div>
+        <textarea id="source" maxlength="3500" spellcheck="false" placeholder="Գրիր կամ տեղադրիր լատինատառ հայերենը"></textarea>
+        <div class="tools">
+          <button id="convert" class="primary" type="button">Դարձնել հայատառ</button>
+          <button id="dictate" class="outline" type="button">🎙 Թելադրել</button>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><h2 id="result-label">Հայատառ արդյունք</h2>
+          <button id="copy" class="outline" type="button" disabled>Պատճենել</button></div>
+        <!-- Keep the editor in place while the result panel shows the request status. -->
+        <div class="result-surface">
+          <div id="result" contenteditable="plaintext-only" role="textbox" aria-multiline="true" aria-labelledby="result-label" spellcheck="false" data-placeholder="Փոխարկված տեքստը կհայտնվի այստեղ"></div>
+          <div id="result-skeleton" class="result-skeleton" aria-hidden="true" hidden></div>
+          <div id="result-status" class="result-status" role="status"></div>
+        </div>
+        <div class="tools output-tools">
+          <button id="review" class="subtle" type="button" disabled>Վերանայել առաջարկները</button>
+          <button id="selected" class="subtle" type="button" disabled>Նորից փոխարկել ընտրվածը</button>
+          <label id="remember-toggle" hidden><input id="remember-enabled" type="checkbox" checked> Կիրառել իմ ուղղումները</label>
+        </div>
+      </section>
+    </div>
+    <p id="notice" class="notice" role="status" aria-live="polite"></p>
+  </main>
+
+  <!-- Keep personal choices searchable and let users edit or forget them. -->
+  <main id="corrections" class="workspace corrections" hidden>
+    <div class="corrections-head"><h1>Իմ ուղղումները</h1>
+      <input id="search" type="search" aria-label="Որոնել ուղղում" placeholder="Որոնել ուղղում" hidden></div>
+    <div id="choices-content" aria-live="polite"></div>
+  </main>
+
+  <!-- Anchor this editable suggestion to only the selected occurrence. -->
+  <aside id="word-card" class="word-card" aria-labelledby="card-title" hidden>
+    <div class="card-head"><strong id="card-title">Ուղղել բառը</strong>
+      <button id="close-card" type="button" class="subtle" aria-label="Փակել">×</button></div>
+    <p id="original" class="muted"></p>
+    <input id="replacement" type="text" maxlength="160" aria-label="Քո տարբերակը" spellcheck="false">
+    <p id="sentence-preview" class="sentence"></p>
+    <div class="card-actions">
+      <button id="apply" class="outline" type="button">Փոխել</button>
+      <button id="save" class="primary" type="button">Փոխել և հիշել</button>
+    </div>
+    <div class="card-actions secondary">
+      <button id="good" class="subtle" type="button">👍 Ճիշտ է այստեղ</button>
+      <button id="term" class="subtle" type="button">Միշտ գրել այս ձևով</button>
+      <button id="revert-automatic" class="subtle" type="button" hidden>Չեղարկել</button>
+    </div>
+    <p id="card-notice" class="notice" role="status"></p>
+  </aside>
+
+  <!-- Ask for an account only on an explicit sign-in or when a guest tries to save. -->
+  <dialog id="sign-in" aria-labelledby="auth-title">
+    <div class="dialog-head"><h2 id="auth-title">Մուտք գործել</h2><button class="subtle dialog-close" type="button" aria-label="Փակել">×</button></div>
+    <p id="auth-intro" class="muted"></p>
+    <form id="auth-form">
+      <label>Օգտանուն<input id="username" name="username" autocomplete="username" required minlength="3" maxlength="32" pattern="[A-Za-z0-9_.\-]+"></label>
+      <label>Գաղտնաբառ<input id="password" name="password" type="password" autocomplete="current-password" required minlength="10" maxlength="128"></label>
+      <p id="auth-error" class="notice" role="status"></p>
+      <div class="card-actions">
+        <button id="submit-auth" class="primary" type="submit">Մուտք գործել</button>
+        <button id="auth-mode" class="outline" type="button">Գրանցվել</button>
+      </div>
+      <button id="apply-guest" class="subtle" type="button" hidden>Փոխել առանց պահելու</button>
+    </form>
+  </dialog>
+
+  <!-- Explain controls in context, with a dismissible guide for first use. -->
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="dialog-head"><h2 id="guide-title">Ինչպես օգտագործել</h2><button class="subtle dialog-close" type="button" aria-label="Փակել">×</button></div>
+    <p>Գրիր <bdi>lav or e</bdi> և սեղմիր «Դարձնել հայատառ»։ Ընդգծված բառի քարտում կարող ես գրել քո տարբերակը։</p>
+    <dl>
+      <dt>Փոխել</dt><dd>Ուղղում է բառը ընթացիկ տեքստում։</dd>
+      <dt>Փոխել և հիշել</dt><dd>Պահում է ուղղումը քո հաշվում՝ նույն համատեքստի համար։</dd>
+      <dt>👍 Ճիշտ է այստեղ</dt><dd>Հանում է ընդգծումը։ Հաշվով մուտք գործելու դեպքում հիշվում է նաև հաջորդ անգամվա համար։</dd>
+    </dl>
+    <button class="primary dialog-close" type="button">Հասկացա</button>
+  </dialog>
+</body>
+</html>

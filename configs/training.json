@@ -1,0 +1,23 @@
+{
+  "model": "google/byt5-small",
+  "dataset": "pilot-v4",
+  "seed": 42,
+  "prefix": "armtype: ",
+  "batch_size": 4,
+  "gradient_accumulation": 4,
+  "eval_batch_size": 4,
+  "generation_batch_size": 8,
+  "max_steps": 1000,
+  "learning_rate": 0.0001,
+  "weight_decay": 0.01,
+  "warmup_steps": 10,
+  "max_grad_norm": 1.0,
+  "max_source_tokens": 384,
+  "max_target_tokens": 448,
+  "max_new_tokens": 896,
+  "validation_interval": 200,
+  "steps_per_call": 600,
+  "run_id": "pilot-v4-mixed-v1",
+  "initial_checkpoint": "pilot-v3-1000-v1",
+  "publish_latest": false
+}

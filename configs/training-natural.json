@@ -1,0 +1,16 @@
+{
+  "natural_dataset": "chat-natural-v2",
+  "natural_test_sha256": "3bd8feea49c349d86384aa38998c0b1ba2a1f8a817dd5406c595d9fe40236926",
+  "contextual_experiment": true,
+  "replay_examples": 300,
+  "initial_checkpoint": "pilot-v4-context-expanded-v1",
+  "run_id": "pilot-v4-contextual-v2",
+  "learning_rate": 0.00001,
+  "gradient_accumulation": 2,
+  "generation_batch_size": 16,
+  "max_steps": 80,
+  "warmup_steps": 5,
+  "validation_interval": 40,
+  "steps_per_call": 80,
+  "publish_latest": false
+}

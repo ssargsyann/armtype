@@ -1,0 +1,2 @@
+# Optional SDK installation. The uv tool installation also provides the CLI.
+modal==1.6.4
